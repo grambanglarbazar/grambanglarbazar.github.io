@@ -1,271 +1,549 @@
-<!DOCTYPE html>
-<html lang="bn">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#173f2b">
-  <meta name="description" content="গ্রাম বাংলার বাজার। দেশের মাটি থেকে, আপনার ঘরে। প্রাকৃতিক খাদ্যপণ্য ও কৃষি উপকরণ।">
-  <title>গ্রাম বাংলার বাজার | দেশের মাটি থেকে, আপনার ঘরে</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    :root { --forest:#173f2b; --leaf:#2f7048; --cream:#f7f6ef; --gold:#c79a4b; }
-    * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
-    body { font-family:'Hind Siliguri',sans-serif; background:#fbfbf8; color:#253329; }
-    .brand-gradient { background:linear-gradient(125deg,#143b29 0%,#286343 58%,#497b4b 100%); }
-    .hero-pattern { background-image:radial-gradient(rgba(255,255,255,.11) 1px,transparent 1px); background-size:18px 18px; }
-    .soft-shadow { box-shadow:0 12px 35px rgba(24,55,36,.09); }
-    .product-card { transition:transform .22s ease,box-shadow .22s ease; }
-    .product-card:hover { transform:translateY(-5px); box-shadow:0 18px 38px rgba(24,55,36,.13); }
-    .product-image { background:linear-gradient(145deg,#f8f8f2,#eeefe7); }
-    .no-scrollbar::-webkit-scrollbar { display:none; }
-    .no-scrollbar { scrollbar-width:none; -ms-overflow-style:none; }
-    .modal-backdrop { background:rgba(12,27,18,.72); backdrop-filter:blur(5px); }
-    .focus-ring:focus { outline:3px solid rgba(199,154,75,.45); outline-offset:2px; }
-    @media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; transition:none !important; } }
-  </style>
-</head>
-<body>
-  <!-- Announcement strip -->
-  <div class="bg-[#102f20] text-white text-center text-sm px-3 py-2">
-    <span>দেশের মাটি থেকে, আপনার ঘরে</span>
-    <span class="mx-2 text-[#d9b875]">•</span>
-    <a class="font-semibold underline underline-offset-4" href="tel:+8801309176474">হটলাইন: +8801309176474</a>
-  </div>
+<!DOCTYPE html>  <html lang="bn">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>গ্রাম বাংলার বাজার - অনলাইন শপিং</title>  
+    <!-- Tailwind CSS CDN -->  
+    <script src="https://cdn.tailwindcss.com"></script>  
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">  
+    <style>  
+        body {  
+            font-family: 'Hind Siliguri', sans-serif;  
+        }  
+        /* স্ক্রোলবার লুকানোর জন্য (ঐচ্ছিক কিন্তু সুদৃশ্য ডিজাইনের জন্য) */  
+        .no-scrollbar::-webkit-scrollbar {  
+            display: none;  
+        }  
+        .no-scrollbar {  
+            -ms-overflow-style: none;  
+            scrollbar-width: none;  
+        }  
+    </style>  
+</head>  
+<body class="bg-gray-50 text-gray-800">  <!-- Top Bar -->  
+<div class="bg-blue-600 text-white text-sm py-2 px-4 text-center">  
+    <span>🎉 ফ্রি হোম ডেলিভারি অফার চলছে! হটলাইন: <strong class="underline">+8801309176474</strong></span>  
+</div>  
 
-  <!-- Header -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-[#e8eadf]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
-      <a href="#" class="flex items-center gap-3 min-w-0" aria-label="গ্রাম বাংলার বাজার হোম">
-        <div class="w-11 h-11 rounded-full brand-gradient text-white grid place-items-center text-2xl shrink-0">🌿</div>
-        <div class="min-w-0">
-          <div class="text-lg sm:text-2xl leading-tight font-bold text-[#173f2b]">গ্রাম বাংলার বাজার</div>
-          <div class="text-[10px] sm:text-xs tracking-wide text-[#8b7449]">GRAM BANGLAR BAZAR</div>
-        </div>
-      </a>
-      <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-[#405447]">
-        <a class="hover:text-[#2f7048]" href="#">হোম</a>
-        <a class="hover:text-[#2f7048]" href="#products">পণ্যসমূহ</a>
-        <a class="hover:text-[#2f7048]" href="#about">আমাদের সম্পর্কে</a>
-        <a class="hover:text-[#2f7048]" href="#contact">যোগাযোগ</a>
-      </nav>
-      <a href="#products" class="focus-ring shrink-0 rounded-full bg-[#244f35] hover:bg-[#173f2b] text-white text-sm font-semibold px-4 sm:px-5 py-2.5 shadow-md transition">পণ্য দেখুন <span aria-hidden="true">↗</span></a>
-    </div>
-  </header>
+<!-- Header / Navbar -->  
+<header class="sticky top-0 z-50 bg-white shadow-md">  
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">  
+        <div class="flex items-center space-x-2">  
+            <span class="text-2xl">🛒</span>  
+            <span class="text-2xl font-bold text-blue-600">গ্রাম বাংলার বাজার</span>  
+        </div>  
+        <nav class="hidden md:flex space-x-6 font-medium">  
+            <a href="#" class="hover:text-blue-600 transition">হোম</a>  
+            <a href="#products" class="hover:text-blue-600 transition">পণ্যসমূহ</a>  
+            <a href="#about" class="hover:text-blue-600 transition">আমাদের সম্পর্কে</a>  
+            <a href="#contact" class="hover:text-blue-600 transition">যোগাযোগ</a>  
+        </nav>  
+        <div>  
+            <a href="#products" class="bg-blue-600 text-white px-4 py-2 rounded-lg font-medium shadow hover:bg-blue-700 transition">অর্ডার করুন</a>  
+        </div>  
+    </div>  
+</header>  
 
-  <main>
-    <!-- Hero -->
-    <section class="px-3 sm:px-6 pt-5 sm:pt-8">
-      <div class="max-w-7xl mx-auto overflow-hidden rounded-[1.6rem] brand-gradient hero-pattern soft-shadow">
-        <div class="grid md:grid-cols-[1.05fr_.95fr] items-center">
-          <div class="text-white px-6 sm:px-10 py-9 sm:py-14">
-            <p class="text-[#e4c98f] font-semibold tracking-wide mb-3">বিশুদ্ধতা • যত্ন • আস্থা</p>
-            <h1 class="text-3xl sm:text-5xl font-bold leading-tight">গ্রামের খাঁটি স্বাদ<br><span class="text-[#e5c88b]">এবার আপনার ঘরে</span></h1>
-            <p class="mt-4 text-white/85 text-base sm:text-lg max-w-xl leading-relaxed">প্রাকৃতিক খাদ্যপণ্য ও কৃষি উপকরণ বেছে নিন সহজেই। পণ্যের বিস্তারিত দেখুন, পছন্দের পণ্য অর্ডার করুন।</p>
-            <div class="flex flex-wrap gap-3 mt-7">
-              <a href="#products" class="focus-ring bg-[#e0bd78] hover:bg-[#edcf95] text-[#263b2b] font-bold rounded-full px-6 py-3 transition">পণ্য কিনুন</a>
-              <a href="#about" class="focus-ring border border-white/50 hover:bg-white/10 text-white font-semibold rounded-full px-6 py-3 transition">আমাদের সম্পর্কে</a>
-            </div>
-            <div class="flex flex-wrap gap-x-5 gap-y-2 mt-8 text-sm text-white/80">
-              <span>✓ যত্নসহকারে বাছাই করা পণ্য</span><span>✓ সরাসরি যোগাযোগ</span>
-            </div>
-          </div>
-          <div class="p-3 sm:p-5">
-            <img src="file_00000000972482089649e190c912a281.png" alt="গ্রাম বাংলার বাজারের প্রচার ব্যানার" class="w-full max-h-[390px] object-contain rounded-2xl" fetchpriority="high">
-          </div>
-        </div>
-      </div>
-    </section>
+<!-- Main Large Banner Section -->  
+<section class="bg-gray-100 py-4 px-2 md:px-4">  
+    <div class="container mx-auto max-w-6xl">  
+        <div class="overflow-hidden rounded-2xl shadow-xl border border-gray-200">  
+            <!-- ব্যানার ছবি -->  
+            <img src="file_00000000972482089649e190c912a281.png" alt="গ্রাম বাংলার বাজার ব্যানার" class="w-full h-auto object-cover block">  
+        </div>  
+    </div>  
+</section>  
 
-    <!-- Trust highlights -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-7">
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div class="bg-white border border-[#e9ecdf] rounded-2xl p-4 flex items-center gap-3"><span class="text-2xl">🌱</span><div><div class="font-bold text-[#244f35]">প্রাকৃতিক পণ্যের যত্ন</div><div class="text-xs text-gray-500">পণ্যের মানে গুরুত্ব</div></div></div>
-        <div class="bg-white border border-[#e9ecdf] rounded-2xl p-4 flex items-center gap-3"><span class="text-2xl">📦</span><div><div class="font-bold text-[#244f35]">সহজ অর্ডার</div><div class="text-xs text-gray-500">WhatsApp-এ অর্ডার পাঠান</div></div></div>
-        <div class="bg-white border border-[#e9ecdf] rounded-2xl p-4 flex items-center gap-3"><span class="text-2xl">🤝</span><div><div class="font-bold text-[#244f35]">সরাসরি যোগাযোগ</div><div class="text-xs text-gray-500">প্রয়োজনে আমাদের সঙ্গে কথা বলুন</div></div></div>
-      </div>
-    </section>
+<!-- Products Section -->  
+<section id="products" class="container mx-auto px-4 py-12">  
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-2 text-gray-800">আমাদের জনপ্রিয় পণ্যসমূহ   
+    ☕ 🥭 🍓 🥝 🍅 🍌 🍏 🍊 🍍 🍈 🥕 🌱 🌿 </h2>  
+    <p class="text-gray-500 text-center mb-10 text-base">আপনার পছন্দের পণ্যটি বেছে নিন এবং অর্ডার করুন</p>  
 
-    <!-- Products -->
-    <section id="products" class="max-w-7xl mx-auto px-4 sm:px-6 py-10 scroll-mt-24">
-      <div class="text-center max-w-2xl mx-auto mb-8">
-        <p class="text-[#9b7a3d] font-semibold text-sm">আমাদের সংগ্রহ</p>
-        <h2 class="text-3xl sm:text-4xl font-bold text-[#173f2b] mt-1">জনপ্রিয় পণ্যসমূহ</h2>
-        <p class="text-gray-500 mt-2">আপনার পছন্দের পণ্যটি বেছে নিন এবং অর্ডার করুন।</p>
-      </div>
-      <div class="max-w-xl mx-auto mb-8">
-        <label for="productSearch" class="sr-only">পণ্য খুঁজুন</label>
-        <div class="relative">
-          <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">⌕</span>
-          <input id="productSearch" type="search" placeholder="পণ্যের নাম লিখে খুঁজুন..." class="focus-ring w-full bg-white border border-[#dfe5d9] rounded-full py-3 pl-11 pr-5 shadow-sm">
-        </div>
-      </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">  
+          
+        <!-- Product 1: খেজুরের বীজের কফি (৭৫ গ্রাম) + অন্যান্য সাইজ -->
 
-      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+<div class="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden flex flex-col justify-between md:col-span-1">  
+    <!-- মূল বড় প্যাকেট (৭৫ গ্রাম) -->  
+    <div>  
+        <div class="w-full bg-gray-50 p-4 flex justify-center">  
+            <img src="20261224_125733_0000.png" alt="খেজুরের বীজের কফি ৭৫ গ্রাম" class="w-full h-auto block rounded-lg">  
+        </div>  <div class="p-5 border-t border-gray-100">  
+        <span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded font-semibold">👉স্টক সেষ🥲</span>  
 
-        <!-- Coffee -->
-        <article class="product-card product-item bg-white rounded-2xl border border-[#e8ecdf] overflow-hidden flex flex-col" data-search="খেজুরের বীজের কফি date seed coffee">
-          <div class="product-image p-4"><img src="20261224_125733_0000.png" alt="খেজুরের বীজের কফি ৭৫ গ্রাম" class="w-full h-60 object-contain" loading="lazy"></div>
-          <div class="p-5 flex-1 flex flex-col">
-            <div class="flex items-center justify-between gap-2"><span class="text-xs font-semibold text-[#8a6c36] bg-[#f7f0df] rounded-full px-3 py-1">জনপ্রিয় পণ্য</span><span class="text-xs text-rose-600 font-semibold">স্টক শেষ</span></div>
-            <h3 class="text-xl font-bold text-[#24432e] mt-3">খেজুরের বীজের কফি</h3>
-            <p class="text-sm text-gray-500 mt-1">১০০% খেজুরের বীজের গুঁড়ো দিয়ে তৈরি।</p>
-            <div class="mt-4 flex items-end justify-between gap-2"><div><div class="text-xs text-gray-400">৭৫ গ্রাম</div><div class="text-xl font-bold text-[#2f7048]">১৫০ টাকা</div></div><button class="order-btn focus-ring rounded-full bg-[#244f35] hover:bg-[#173f2b] text-white text-sm font-semibold px-4 py-2.5" data-name="খেজুরের বীজের কফি" data-price="150" data-weight="৭৫ গ্রাম">অর্ডার</button></div>
-            <a href="date-seed-coffee-details.html" class="mt-4 text-center rounded-xl border border-[#cbd8c9] text-[#2f7048] hover:bg-[#f2f6ef] font-semibold py-2.5 text-sm">বিস্তারিত দেখুন →</a>
-            <div class="mt-4 pt-3 border-t border-gray-100">
-              <p class="text-xs text-gray-400 mb-2">অন্যান্য সাইজ</p>
-              <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-                <div class="min-w-[112px] bg-[#fafbf7] rounded-xl p-2 text-center"><img src="IMG_20261112_193949.png" alt="কফি ৭৫ গ্রাম" class="h-20 w-full object-contain" loading="lazy"><b class="text-xs">৭৫ গ্রাম</b><p class="text-sm text-[#2f7048] font-bold">১৫০ টাকা</p><button class="order-btn text-xs bg-[#e8efe7] text-[#244f35] rounded-lg px-3 py-1.5 mt-1" data-name="খেজুরের বীজের কফি" data-price="150" data-weight="৭৫ গ্রাম">অর্ডার</button></div>
-                <div class="min-w-[112px] bg-[#fafbf7] rounded-xl p-2 text-center"><img src="IMG_20261112_193929.png" alt="কফি ১৫০ গ্রাম" class="h-20 w-full object-contain" loading="lazy"><b class="text-xs">১৫০ গ্রাম</b><p class="text-sm text-[#2f7048] font-bold">২৯০ টাকা</p><button class="order-btn text-xs bg-[#e8efe7] text-[#244f35] rounded-lg px-3 py-1.5 mt-1" data-name="খেজুরের বীজের কফি" data-price="290" data-weight="১৫০ গ্রাম">অর্ডার</button></div>
-                <div class="min-w-[112px] bg-[#fafbf7] rounded-xl p-2 text-center"><img src="Untitled design_20261103_173213_0000.png" alt="কফি ২৫০ গ্রাম" class="h-20 w-full object-contain" loading="lazy"><b class="text-xs">২৫০ গ্রাম</b><p class="text-sm text-[#2f7048] font-bold">৪৮০ টাকা</p><button class="order-btn text-xs bg-[#e8efe7] text-[#244f35] rounded-lg px-3 py-1.5 mt-1" data-name="খেজুরের বীজের কফি" data-price="480" data-weight="২৫০ গ্রাম">অর্ডার</button></div>
-                <div class="min-w-[112px] bg-[#fafbf7] rounded-xl p-2 text-center"><img src="Untitled design_20261103_173740_0000.png" alt="কফি ৫০০ গ্রাম" class="h-20 w-full object-contain" loading="lazy"><b class="text-xs">৫০০ গ্রাম</b><p class="text-sm text-[#2f7048] font-bold">৯৫০ টাকা</p><button class="order-btn text-xs bg-[#e8efe7] text-[#244f35] rounded-lg px-3 py-1.5 mt-1" data-name="খেজুরের বীজের কফি" data-price="950" data-weight="৫০০ গ্রাম">অর্ডার</button></div>
-              </div>
-            </div>
-          </div>
-        </article>
+        <h3 class="text-xl font-bold mt-2">খেজুরের বীজের কফি (৭৫ গ্রাম)</h3>  
 
-        <!-- Jackfruit chips -->
-        <article class="product-card product-item bg-white rounded-2xl border border-[#e8ecdf] overflow-hidden flex flex-col" data-search="কাঁঠালের চিপস jackfruit chips">
-          <div class="product-image p-4"><img src="MADE IN BANGLADESH 🇧🇩_20261222_012833_0000.png" alt="কাঁঠালের চিপস" class="w-full h-60 object-contain" loading="lazy"></div>
-          <div class="p-5 flex-1 flex flex-col"><div class="flex justify-between"><span class="text-xs font-semibold text-[#8a6c36] bg-[#f7f0df] rounded-full px-3 py-1">প্রাকৃতিক চিপস</span><span class="text-xs text-rose-600 font-semibold">স্টক শেষ</span></div><h3 class="text-xl font-bold text-[#24432e] mt-3">কাঁঠালের চিপস</h3><p class="text-sm text-gray-500 mt-1">কাঁঠালের স্বাদে মচমচে স্ন্যাকস।</p><div class="mt-auto pt-4 flex items-end justify-between gap-2"><div><div class="text-xs text-gray-400">৭৫ গ্রাম</div><div class="text-xl font-bold text-[#2f7048]">১১০ টাকা</div></div><button class="order-btn focus-ring rounded-full bg-[#244f35] text-white text-sm font-semibold px-4 py-2.5" data-name="কাঁঠালের চিপস" data-price="110" data-weight="৭৫ গ্রাম">অর্ডার</button></div>
-          <div class="mt-4 pt-3 border-t border-gray-100"><p class="text-xs text-gray-400 mb-2">অন্যান্য সাইজ</p><div class="flex gap-2 overflow-x-auto no-scrollbar">
-            <div class="min-w-[112px] bg-[#fafbf7] rounded-xl p-2 text-center"><img src="Untitled design_20261028_184826_0000.png" alt="কাঁঠালের চিপস ১০০ গ্রাম" class="h-20 w-full object-contain" loading="lazy"><b class="text-xs">১০০ গ্রাম</b><p class="text-sm text-[#2f7048] font-bold">১৪০ টাকা</p><button class="order-btn text-xs bg-[#e8efe7] rounded-lg px-3 py-1.5 mt-1" data-name="কাঁঠালের চিপস" data-price="140" data-weight="১০০ গ্রাম">অর্ডার</button></div>
-            <div class="min-w-[112px] bg-[#fafbf7] rounded-xl p-2 text-center"><img src="Untitled design_20261028_185637_0000.png" alt="কাঁঠালের চিপস ১৫০ গ্রাম" class="h-20 w-full object-contain" loading="lazy"><b class="text-xs">১৫০ গ্রাম</b><p class="text-sm text-[#2f7048] font-bold">২১০ টাকা</p><button class="order-btn text-xs bg-[#e8efe7] rounded-lg px-3 py-1.5 mt-1" data-name="কাঁঠালের চিপস" data-price="210" data-weight="১৫০ গ্রাম">অর্ডার</button></div>
-            <div class="min-w-[112px] bg-[#fafbf7] rounded-xl p-2 text-center"><img src="Untitled design_20261028_185938_0000.png" alt="কাঁঠালের চিপস ২০০ গ্রাম" class="h-20 w-full object-contain" loading="lazy"><b class="text-xs">২০০ গ্রাম</b><p class="text-sm text-[#2f7048] font-bold">২৮০ টাকা</p><button class="order-btn text-xs bg-[#e8efe7] rounded-lg px-3 py-1.5 mt-1" data-name="কাঁঠালের চিপস" data-price="280" data-weight="২০০ গ্রাম">অর্ডার</button></div>
-          </div></div></div>
-        </article>
+        <p class="text-gray-600 text-sm mt-1">প্রকৃতির সুস্বাদে গ্রামের স্বাদ, ১০০% প্রাকৃতিক ও স্বাস্থ্যকর কফি।</p>  
 
-        <!-- Simple product cards -->
-        <article class="product-card product-item bg-white rounded-2xl border border-[#e8ecdf] overflow-hidden flex flex-col" data-search="সজিনা পাতার পাউডার moringa leaf powder"><div class="product-image p-4"><img src="Untitled design_20261130_004339_0000.png" alt="সজিনা পাতার পাউডার" class="w-full h-60 object-contain" loading="lazy"></div><div class="p-5 flex-1 flex flex-col"><div class="flex justify-between"><span class="text-xs bg-[#f7f0df] text-[#8a6c36] rounded-full px-3 py-1">প্রাকৃতিক পণ্য</span><span class="text-xs text-rose-600">স্টক শেষ</span></div><h3 class="text-xl font-bold text-[#24432e] mt-3">সজিনা পাতার পাউডার</h3><p class="text-sm text-gray-500 mt-1">সজিনা পাতার গুঁড়ো।</p><div class="mt-auto pt-4 flex items-end justify-between"><div><div class="text-xs text-gray-400">৭৫ গ্রাম</div><div class="text-xl font-bold text-[#2f7048]">১৫০ টাকা</div></div><button class="order-btn rounded-full bg-[#244f35] text-white text-sm px-4 py-2.5" data-name="সজিনা পাতার পাউডার" data-price="150" data-weight="৭৫ গ্রাম">অর্ডার</button></div></div></article>
+        <div class="flex justify-between items-center mt-4">  
+            <span class="text-lg font-bold text-blue-600">৭৫ গ্রাম</span>  
+            <span class="text-xl font-bold text-blue-600">১৫০টাকা</span>  
+            <button onclick="openOrderModal('খেজুরের বীজের কফি (৭৫ গ্রাম)', '150', '75 গ্রাম')" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition">অর্ডার করুন</button>  
+        </div>  
 
-        <article class="product-card product-item bg-white rounded-2xl border border-[#e8ecdf] overflow-hidden flex flex-col" data-search="স্ট্রবেরি চিপস strawberry chips"><div class="product-image p-4"><img src="website_20261113_200909_0000.png" alt="প্রাকৃতিক স্ট্রবেরি চিপস" class="w-full h-60 object-contain" loading="lazy"></div><div class="p-5 flex-1 flex flex-col"><div class="flex justify-between"><span class="text-xs bg-[#f7f0df] text-[#8a6c36] rounded-full px-3 py-1">ফ্রুট চিপস</span><span class="text-xs text-rose-600">স্টক শেষ</span></div><h3 class="text-xl font-bold text-[#24432e] mt-3">প্রাকৃতিক স্ট্রবেরি চিপস</h3><p class="text-sm text-gray-500 mt-1">স্ট্রবেরির স্বাভাবিক স্বাদে মচমচে চিপস।</p><div class="mt-auto pt-4 flex items-end justify-between"><div><div class="text-xs text-gray-400">৭৫ গ্রাম</div><div class="text-xl font-bold text-[#2f7048]">২৭৫ টাকা</div></div><button class="order-btn rounded-full bg-[#244f35] text-white text-sm px-4 py-2.5" data-name="প্রাকৃতিক স্ট্রবেরি চিপস" data-price="275" data-weight="৭৫ গ্রাম">অর্ডার</button></div><div class="mt-4 pt-3 border-t border-gray-100"><p class="text-xs text-gray-400 mb-2">অন্যান্য সাইজ</p><div class="flex gap-2 overflow-x-auto no-scrollbar"><div class="min-w-[112px] bg-[#fafbf7] rounded-xl p-2 text-center"><img src="Untitled design_20261116_033141_0000.png" alt="স্ট্রবেরি চিপস ১০০ গ্রাম" class="h-20 w-full object-contain" loading="lazy"><b class="text-xs">১০০ গ্রাম</b><p class="text-sm text-[#2f7048] font-bold">৩৬০ টাকা</p><button class="order-btn text-xs bg-[#e8efe7] rounded-lg px-3 py-1.5 mt-1" data-name="প্রাকৃতিক স্ট্রবেরি চিপস" data-price="360" data-weight="১০০ গ্রাম">অর্ডার</button></div><div class="min-w-[112px] bg-[#fafbf7] rounded-xl p-2 text-center"><img src="Untitled design_20261116_032642_0000.png" alt="স্ট্রবেরি চিপস ১৫০ গ্রাম" class="h-20 w-full object-contain" loading="lazy"><b class="text-xs">১৫০ গ্রাম</b><p class="text-sm text-[#2f7048] font-bold">৫৪০ টাকা</p><button class="order-btn text-xs bg-[#e8efe7] rounded-lg px-3 py-1.5 mt-1" data-name="প্রাকৃতিক স্ট্রবেরি চিপস" data-price="540" data-weight="১৫০ গ্রাম">অর্ডার</button></div></div></div></div></article>
+        <!-- নতুন বিস্তারিত দেখুন বাটন -->  
+        <a href="date-seed-coffee-details.html"  
+           class="block w-full text-center mt-3 bg-green-700 text-white px-4 py-3 rounded-lg font-semibold hover:bg-green-800 transition">  
+            বিস্তারিত দেখুন →  
+        </a>  
+    </div>  
+</div>  
 
-        <article class="product-card product-item bg-white rounded-2xl border border-[#e8ecdf] overflow-hidden flex flex-col" data-search="কাঁঠালের বিচির চিপস jackfruit seed chips"><div class="product-image p-4"><img src="Untitled design_20261108_061720_0000.png" alt="কাঁঠালের বিচির চিপস" class="w-full h-60 object-contain" loading="lazy"></div><div class="p-5 flex-1 flex flex-col"><div class="flex justify-between"><span class="text-xs bg-[#f7f0df] text-[#8a6c36] rounded-full px-3 py-1">প্রাকৃতিক স্ন্যাকস</span><span class="text-xs text-rose-600">স্টক শেষ</span></div><h3 class="text-xl font-bold text-[#24432e] mt-3">কাঁঠালের বিচির চিপস</h3><p class="text-sm text-gray-500 mt-1">কাঁঠালের বিচি দিয়ে তৈরি মচমচে স্ন্যাকস।</p><div class="mt-auto pt-4 flex items-end justify-between"><div><div class="text-xs text-gray-400">৭৫ গ্রাম</div><div class="text-xl font-bold text-[#2f7048]">৯৯ টাকা</div></div><button class="order-btn rounded-full bg-[#244f35] text-white text-sm px-4 py-2.5" data-name="কাঁঠালের বিচির চিপস" data-price="99" data-weight="৭৫ গ্রাম">অর্ডার</button></div></div></article>
+<!-- অন্যান্য সাইজের কফি বয়াম ও প্যাকেট (হরিজন্টাল স্ক্রোল) -->  
+<div class="p-4 bg-gray-50 border-t border-gray-200">  
+    <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">অন্যান্য সাইজসমূহ (ডানে-বামে স্ক্রোল করুন 👉):</p>  
 
-        <article class="product-card product-item bg-white rounded-2xl border border-[#e8ecdf] overflow-hidden flex flex-col" data-search="টমেটো পাউডার tomato powder"><div class="product-image p-4"><img src="website_20261107_004202_0000.png" alt="প্রাকৃতিক টমেটো পাউডার" class="w-full h-60 object-contain" loading="lazy"></div><div class="p-5 flex-1 flex flex-col"><div class="flex justify-between"><span class="text-xs bg-[#f7f0df] text-[#8a6c36] rounded-full px-3 py-1">প্রাকৃতিক পণ্য</span><span class="text-xs text-rose-600">স্টক শেষ</span></div><h3 class="text-xl font-bold text-[#24432e] mt-3">প্রাকৃতিক টমেটো পাউডার</h3><p class="text-sm text-gray-500 mt-1">রান্নায় ব্যবহারের জন্য টমেটোর গুঁড়ো।</p><div class="mt-auto pt-4 flex items-end justify-between"><div><div class="text-xs text-gray-400">৭৫ গ্রাম</div><div class="text-xl font-bold text-[#2f7048]">৯৯ টাকা</div></div><button class="order-btn rounded-full bg-[#244f35] text-white text-sm px-4 py-2.5" data-name="প্রাকৃতিক টমেটো পাউডার" data-price="99" data-weight="৭৫ গ্রাম">অর্ডার</button></div><a href="gram_banglar_bazar_tomato_powder.html" class="mt-4 text-center rounded-xl border border-[#cbd8c9] text-[#2f7048] hover:bg-[#f2f6ef] font-semibold py-2.5 text-sm">বিস্তারিত দেখুন →</a><div class="mt-4 pt-3 border-t border-gray-100"><p class="text-xs text-gray-400 mb-2">অন্যান্য সাইজ</p><div class="flex gap-2 overflow-x-auto no-scrollbar"><div class="min-w-[112px] bg-[#fafbf7] rounded-xl p-2 text-center"><img src="Untitled design_20261110_060723_0000.png" alt="টমেটো পাউডার ৭৫ গ্রাম" class="h-20 w-full object-contain" loading="lazy"><b class="text-xs">৭৫ গ্রাম</b><p class="text-sm text-[#2f7048] font-bold">৯৯ টাকা</p><button class="order-btn text-xs bg-[#e8efe7] rounded-lg px-3 py-1.5 mt-1" data-name="প্রাকৃতিক টমেটো পাউডার" data-price="99" data-weight="৭৫ গ্রাম">অর্ডার</button></div><div class="min-w-[112px] bg-[#fafbf7] rounded-xl p-2 text-center"><img src="Untitled design_20261110_060134_0000.png" alt="টমেটো পাউডার ১৫০ গ্রাম" class="h-20 w-full object-contain" loading="lazy"><b class="text-xs">১৫০ গ্রাম</b><p class="text-sm text-[#2f7048] font-bold">১৯০ টাকা</p><button class="order-btn text-xs bg-[#e8efe7] rounded-lg px-3 py-1.5 mt-1" data-name="প্রাকৃতিক টমেটো পাউডার" data-price="190" data-weight="১৫০ গ্রাম">অর্ডার</button></div><div class="min-w-[112px] bg-[#fafbf7] rounded-xl p-2 text-center"><img src="file_000000007ed48211ae916158f5d61a5e.png" alt="টমেটো পাউডার ২৫০ গ্রাম" class="h-20 w-full object-contain" loading="lazy"><b class="text-xs">২৫০ গ্রাম</b><p class="text-sm text-[#2f7048] font-bold">৩১০ টাকা</p><button class="order-btn text-xs bg-[#e8efe7] rounded-lg px-3 py-1.5 mt-1" data-name="প্রাকৃতিক টমেটো পাউডার" data-price="310" data-weight="২৫০ গ্রাম">অর্ডার</button></div></div></div></div></article>
+    <div class="flex space-x-3 overflow-x-auto pb-2 no-scrollbar">  
 
-        <article class="product-card product-item bg-white rounded-2xl border border-[#e8ecdf] overflow-hidden flex flex-col" data-search="ঢেঁড়সের চিপস okra chips"><div class="product-image p-4"><img src="website_20261221_002518_0000.png" alt="আস্ত ঢেঁড়সের চিপস" class="w-full h-60 object-contain" loading="lazy"></div><div class="p-5 flex-1 flex flex-col"><div class="flex justify-between"><span class="text-xs bg-[#f7f0df] text-[#8a6c36] rounded-full px-3 py-1">প্রাকৃতিক চিপস</span><span class="text-xs text-rose-600">স্টক শেষ</span></div><h3 class="text-xl font-bold text-[#24432e] mt-3">আস্ত ঢেঁড়সের চিপস</h3><p class="text-sm text-gray-500 mt-1">আস্ত ঢেঁড়সের স্বাভাবিক রূপ ও স্বাদ বজায় রেখে তৈরি।</p><div class="mt-auto pt-4 flex items-end justify-between"><div><div class="text-xs text-gray-400">৭৫ গ্রাম</div><div class="text-xl font-bold text-[#2f7048]">১০০ টাকা</div></div><button class="order-btn rounded-full bg-[#244f35] text-white text-sm px-4 py-2.5" data-name="আস্ত ঢেঁড়সের চিপস" data-price="100" data-weight="৭৫ গ্রাম">অর্ডার</button></div></div></article>
+        <!-- ৭৫ গ্রাম -->  
+        <div class="min-w-[150px] bg-white p-3 rounded-lg border border-gray-200 shadow-sm flex-shrink-0 text-center">  
+            <img src="IMG_20261112_193949.png" alt="75 গ্রাম" class="w-full h-24 object-contain mb-2 rounded">  
+            <h4 class="text-xs font-bold text-gray-800">75 গ্রাম ​⚖️</h4>  
+            <p class="text-xs text-blue-600 font-bold my-1">150 টাকা 💵</p>  
+            <button onclick="openOrderModal('খেজুরের বীজের কফি (75 গ্রাম)', '150', '75গ্রাম')" class="w-full bg-blue-600 text-white text-xs py-1.5 rounded font-medium hover:bg-blue-700 transition">অর্ডার করুন</button>  
+        </div>  
 
-        <article class="product-card product-item bg-white rounded-2xl border border-[#e8ecdf] overflow-hidden flex flex-col" data-search="পাকা আমের চিপস mango chips"><div class="product-image p-4"><img src="file_00000000f264820886f6693d927c2254.png" alt="পাকা আমের চিপস" class="w-full h-60 object-contain" loading="lazy"></div><div class="p-5 flex-1 flex flex-col"><div class="flex justify-between"><span class="text-xs bg-[#f7f0df] text-[#8a6c36] rounded-full px-3 py-1">ফ্রুট চিপস</span><span class="text-xs text-rose-600">স্টক শেষ</span></div><h3 class="text-xl font-bold text-[#24432e] mt-3">পাকা আমের চিপস</h3><p class="text-sm text-gray-500 mt-1">পাকা আমের স্বাদে তৈরি ফলের চিপস।</p><div class="mt-auto pt-4 flex items-end justify-between"><div><div class="text-xs text-gray-400">৭৫ গ্রাম</div><div class="text-xl font-bold text-[#2f7048]">১০০ টাকা</div></div><button class="order-btn rounded-full bg-[#244f35] text-white text-sm px-4 py-2.5" data-name="পাকা আমের চিপস" data-price="100" data-weight="৭৫ গ্রাম">অর্ডার</button></div></div></article>
+        <!-- ১৫০ গ্রাম -->  
+        <div class="min-w-[150px] bg-white p-3 rounded-lg border border-gray-200 shadow-sm flex-shrink-0 text-center">  
+            <img src="IMG_20261112_193929.png" alt="150 গ্রাম" class="w-full h-24 object-contain mb-2 rounded">  
+            <h4 class="text-xs font-bold text-gray-800">150 গ্রাম​ ⚖️</h4>  
+            <p class="text-xs text-blue-600 font-bold my-1">290 টাকা 💵</p>  
+            <button onclick="openOrderModal('খেজুরের বীজের কফি (150 গ্রাম)', '290', '150 গ্রাম')" class="w-full bg-blue-600 text-white text-xs py-1.5 rounded font-medium hover:bg-blue-700 transition">অর্ডার করুন</button>  
+        </div>  
+          
+        <!-- ২৫০ গ্রাম -->  
+        <div class="min-w-[150px] bg-white p-3 rounded-lg border border-gray-200 shadow-sm flex-shrink-0 text-center">  
+            <img src="Untitled design_20261103_173213_0000.png" alt="250 গ্রাম" class="w-full h-24 object-contain mb-2 rounded">  
+            <h4 class="text-xs font-bold text-gray-800">250 গ্রাম​ ⚖️</h4>  
+            <p class="text-xs text-blue-600 font-bold my-1">480 টাকা 💵</p>  
+            <button onclick="openOrderModal('খেজুরের বীজের কফি (250 গ্রাম)', '480', '250 গ্রাম')" class="w-full bg-blue-600 text-white text-xs py-1.5 rounded font-medium hover:bg-blue-700 transition">অর্ডার করুন</button>  
+        </div>  
 
-        <article class="product-card product-item bg-white rounded-2xl border border-[#e8ecdf] overflow-hidden flex flex-col" data-search="কলা কাঠবাদাম ক্রিস্পস banana almond crisps"><div class="product-image p-4"><img src="20261130_002817_0000.png" alt="কলা ও কাঠবাদামের ক্রিস্পস" class="w-full h-60 object-contain" loading="lazy"></div><div class="p-5 flex-1 flex flex-col"><div class="flex justify-between"><span class="text-xs bg-[#f7f0df] text-[#8a6c36] rounded-full px-3 py-1">প্রাকৃতিক স্ন্যাকস</span><span class="text-xs text-rose-600">স্টক শেষ</span></div><h3 class="text-xl font-bold text-[#24432e] mt-3">কলা ও কাঠবাদামের ক্রিস্পস</h3><p class="text-sm text-gray-500 mt-1">কলা ও কাঠবাদামের মিশ্রণে তৈরি ক্রিস্পস।</p><div class="mt-auto pt-4 flex items-end justify-between"><div><div class="text-xs text-gray-400">৭৫ গ্রাম</div><div class="text-xl font-bold text-[#2f7048]">১০০ টাকা</div></div><button class="order-btn rounded-full bg-[#244f35] text-white text-sm px-4 py-2.5" data-name="কলা ও কাঠবাদামের ক্রিস্পস" data-price="100" data-weight="৭৫ গ্রাম">অর্ডার</button></div></div></article>
+        <!-- ৫০০ গ্রাম -->  
+        <div class="min-w-[150px] bg-white p-3 rounded-lg border border-gray-200 shadow-sm flex-shrink-0 text-center">  
+            <img src="Untitled design_20261103_173740_0000.png" alt="500 গ্রাম" class="w-full h-24 object-contain mb-2 rounded">  
+            <h4 class="text-xs font-bold text-gray-800">500 গ্রাম​ ⚖️</h4>  
+            <p class="text-xs text-blue-600 font-bold my-1">950 টাকা 💵</p>  
+            <button onclick="openOrderModal('খেজুরের বীজের কফি (500 গ্রাম)', '950', '500 গ্রাম')" class="w-full bg-blue-600 text-white text-xs py-1.5 rounded font-medium hover:bg-blue-700 transition">অর্ডার করুন</button>  
+        </div>  
 
-        <article class="product-card product-item bg-white rounded-2xl border border-[#e8ecdf] overflow-hidden flex flex-col" data-search="কলা বাদাম ক্রিস্পস banana nut crisps"><div class="product-image p-4"><img src="Untitled design_20261105_010536_0000.png" alt="কলা বাদাম ক্রিস্পস" class="w-full h-60 object-contain" loading="lazy"></div><div class="p-5 flex-1 flex flex-col"><div class="flex justify-between"><span class="text-xs bg-[#f7f0df] text-[#8a6c36] rounded-full px-3 py-1">প্রাকৃতিক স্ন্যাকস</span><span class="text-xs text-rose-600">স্টক শেষ</span></div><h3 class="text-xl font-bold text-[#24432e] mt-3">কলা বাদাম ক্রিস্পস</h3><p class="text-sm text-gray-500 mt-1">প্রকৃতির উপাদানে তৈরি মচমচে স্ন্যাকস।</p><div class="mt-auto pt-4 flex items-end justify-between"><div><div class="text-xs text-gray-400">৫০০ গ্রাম</div><div class="text-xl font-bold text-[#2f7048]">৭৯০ টাকা</div></div><button class="order-btn rounded-full bg-[#244f35] text-white text-sm px-4 py-2.5" data-name="কলা বাদাম ক্রিস্পস" data-price="790" data-weight="৫০০ গ্রাম">অর্ডার</button></div></div></article>
+    </div>  
+</div>
 
-        <article class="product-card product-item bg-white rounded-2xl border border-[#e8ecdf] overflow-hidden flex flex-col" data-search="মটরশুঁটি crispy green peas"><div class="product-image p-4"><img src="20261127_012908_0000.png" alt="মচমচে মটরশুঁটি" class="w-full h-60 object-contain" loading="lazy"></div><div class="p-5 flex-1 flex flex-col"><div class="flex justify-between"><span class="text-xs bg-[#f7f0df] text-[#8a6c36] rounded-full px-3 py-1">মচমচে স্ন্যাকস</span><span class="text-xs text-rose-600">স্টক শেষ</span></div><h3 class="text-xl font-bold text-[#24432e] mt-3">মচমচে মটরশুঁটি</h3><p class="text-sm text-gray-500 mt-1">মটরশুঁটির মচমচে স্বাদ।</p><div class="mt-auto pt-4 flex items-end justify-between"><div><div class="text-xs text-gray-400">৭৫ গ্রাম</div><div class="text-xl font-bold text-[#2f7048]">৭০ টাকা</div></div><button class="order-btn rounded-full bg-[#244f35] text-white text-sm px-4 py-2.5" data-name="মচমচে মটরশুঁটি" data-price="70" data-weight="৭৫ গ্রাম">অর্ডার</button></div></div></article>
+</div>  <!-- Product 2: কাঁঠালের চিপস -->  
+        <div class="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden flex flex-col justify-between">  
+            <div class="w-full bg-gray-50 p-4 flex justify-center">  
+                <img src="MADE IN BANGLADESH 🇧🇩_20261222_012833_0000.png" alt="কাঁঠালের চিপস" class="w-full h-auto block">  
+            </div>  
+            <div class="p-5 border-t border-gray-100">  
+                <span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded font-semibold">👉স্টক সেষ🥲</span>  
+                <h3 class="text-xl font-bold mt-2">কাঁঠালের চিপস</h3>  
+                <p class="text-gray-600 text-sm mt-1">প্রাকৃতিক স্বাদের অসাধারণ স্বাদ ও প্রিমিয়াম কোয়ালিটি চিপস।</p>  
+                <div class="flex justify-between items-center mt-4">  
+                    <span class="text-xl font-bold text-blue-600">75 গ্রাম</span>  
+                    <span class="text-xl font-bold text-blue-600">110 টাকা</span>  
+                    <button onclick="openOrderModal('কাঁঠালের চিপস', '110', '75 গ্রাম')" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition">অর্ডার করুন</button>  
+                </div>  
+            </div>  
+        </div>  
+        <!-- অন্যান্য সাইজের চিপস প্যাকেট (হরিজন্টাল স্ক্রোল) -->  
+            <div class="p-4 bg-gray-50 border-t border-gray-200">  
+                <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">অন্যান্য সাইজসমূহ (ডানে-বামে স্ক্রোল করুন 👉):</p>  
+                  
+                <div class="flex space-x-3 overflow-x-auto pb-2 no-scrollbar">  
+                    <!-- 100 গ্রাম -->  
+                    <div class="min-w-[150px] bg-white p-3 rounded-lg border border-gray-200 shadow-sm flex-shrink-0 text-center">  
+                        <img src="Untitled design_20261028_184826_0000.png" alt="100 গ্রাম" class="w-full h-24 object-contain mb-2 rounded">  
+                        <h4 class="text-xs font-bold text-gray-800">100 গ্রাম ​⚖️</h4>  
+                        <p class="text-xs text-blue-600 font-bold my-1">140 টাকা 💵</p>  
+                        <button onclick="openOrderModal('কাঁঠালের চিপস', '140', '100 গ্রাম')" class="w-full bg-blue-600 text-white text-xs py-1.5 rounded font-medium hover:bg-blue-700 transition">অর্ডার করুন</button>  
+                    </div>  
 
-        <article class="product-card product-item bg-white rounded-2xl border border-[#e8ecdf] overflow-hidden flex flex-col" data-search="কেঁচো সার vermicompost"><div class="product-image p-4"><img src="file_000000004adc82118538031ecf3ab630.png" alt="কেঁচো সার" class="w-full h-60 object-contain" loading="lazy"></div><div class="p-5 flex-1 flex flex-col"><div class="flex justify-between"><span class="text-xs bg-[#edf3e9] text-[#47734b] rounded-full px-3 py-1">কৃষি উপকরণ</span><span class="text-xs text-rose-600">স্টক শেষ</span></div><h3 class="text-xl font-bold text-[#24432e] mt-3">কেঁচো সার</h3><p class="text-sm text-gray-500 mt-1">মাটির গুণাগুণ ও গাছের বৃদ্ধিতে সহায়ক জৈব সার।</p><div class="mt-auto pt-4 flex items-end justify-between"><div><div class="text-xs text-gray-400">৫০ কেজি</div><div class="text-xl font-bold text-[#2f7048]">৭৫০ টাকা</div></div><button class="order-btn rounded-full bg-[#244f35] text-white text-sm px-4 py-2.5" data-name="কেঁচো সার" data-price="750" data-weight="৫০ কেজি">অর্ডার</button></div></div></article>
+                    <!-- 150 গ্রাম -->  
+                    <div class="min-w-[150px] bg-white p-3 rounded-lg border border-gray-200 shadow-sm flex-shrink-0 text-center">  
+                        <img src="Untitled design_20261028_185637_0000.png" alt="150 গ্রাম" class="w-full h-24 object-contain mb-2 rounded">  
+                        <h4 class="text-xs font-bold text-gray-800">150 গ্রাম ​⚖️</h4>  
+                        <p class="text-xs text-blue-600 font-bold my-1">210 টাকা 💵</p>  
+                        <button onclick="openOrderModal('কাঁঠালের চিপস', '210', '150 গ্রাম')" class="w-full bg-blue-600 text-white text-xs py-1.5 rounded font-medium hover:bg-blue-700 transition">অর্ডার করুন</button>  
+                    </div>  
 
-        <article class="product-card product-item bg-white rounded-2xl border border-[#e8ecdf] overflow-hidden flex flex-col" data-search="ট্রাইকো কম্পোস্ট সার trichocompost"><div class="product-image p-4"><img src="file_00000000120882118e2a56d9ba9ba0f0.jpg" alt="ট্রাইকো-কম্পোস্ট সার" class="w-full h-60 object-contain" loading="lazy"></div><div class="p-5 flex-1 flex flex-col"><div class="flex justify-between"><span class="text-xs bg-[#edf3e9] text-[#47734b] rounded-full px-3 py-1">কৃষি উপকরণ</span><span class="text-xs text-rose-600">স্টক শেষ</span></div><h3 class="text-xl font-bold text-[#24432e] mt-3">ট্রাইকো-কম্পোস্ট সার</h3><p class="text-sm text-gray-500 mt-1">মাটির যত্নে ব্যবহারযোগ্য কম্পোস্ট সার।</p><div class="mt-auto pt-4 flex items-end justify-between"><div><div class="text-xs text-gray-400">৫০ কেজি</div><div class="text-xl font-bold text-[#2f7048]">৭৫০ টাকা</div></div><button class="order-btn rounded-full bg-[#244f35] text-white text-sm px-4 py-2.5" data-name="ট্রাইকো-কম্পোস্ট সার" data-price="750" data-weight="৫০ কেজি">অর্ডার</button></div></div></article>
-      </div>
-      <p id="noResults" class="hidden text-center text-gray-500 py-10">দুঃখিত, এই নামে কোনো পণ্য পাওয়া যায়নি।</p>
-      <p class="text-xs text-gray-400 text-center mt-7">পণ্যের স্টক ও মূল্য অর্ডারের আগে WhatsApp-এ নিশ্চিত করে নিন।</p>
-    </section>
+                    <!-- 200 গ্রাম -->  
+                    <div class="min-w-[150px] bg-white p-3 rounded-lg border border-gray-200 shadow-sm flex-shrink-0 text-center">  
+                        <img src="Untitled design_20261028_185938_0000.png" alt="200 গ্রাম" class="w-full h-24 object-contain mb-2 rounded">  
+                        <h4 class="text-xs font-bold text-gray-800">200 গ্রাম ​⚖️</h4>  
+                        <p class="text-xs text-blue-600 font-bold my-1">280 টাকা 💵</p>  
+                        <button onclick="openOrderModal('কাঁঠালের চিপস', '280', '200 গ্রাম')" class="w-full bg-blue-600 text-white text-xs py-1.5 rounded font-medium hover:bg-blue-700 transition">অর্ডার করুন</button>  
+                    </div>  
+                </div>  
+            </div>  
+    </div>  
+    <!-- Product 3: সজিনা পাতার পাউডার -->  
+        <div class="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden flex flex-col justify-between">  
+            <div class="w-full bg-gray-50 p-4 flex justify-center">  
+                <img src="Untitled design_20261130_004339_0000.png" alt="সজিনা পাতার পাউডার" class="w-full h-auto block">  
+            </div>  
+            <div class="p-5 border-t border-gray-100">  
+                <span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded font-semibold">👉স্টক সেষ🥲</span>  
+                <h3 class="text-xl font-bold mt-2">সজিনা পাতার পাউডার</h3>  
+                <p class="text-gray-600 text-sm mt-1">প্রাকৃতিক স্বাদের অসাধারণ স্বাদ, কোনো কৃত্রিম রঙ বা কেমিক্যাল ছাড়া।</p>  
+                <div class="flex justify-between items-center mt-4">  
+                    <span class="text-xl font-bold text-blue-600">৭৫ গ্রাম</span>  
+                    <span class="text-xl font-bold text-blue-600">১৫০ টাকা</span>  
+                    <button onclick="openOrderModal('সজিনা পাতার পাউডার', '150', '75 গ্রাম')" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition">অর্ডার করুন</button>  
+                </div>  
+            </div>  
+        </div>  
+    <!-- Product 4: প্রাকৃতিক স্ট্রবেরি চিপস -->  
+        <div class="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden flex flex-col justify-between">  
+            <div class="w-full bg-gray-50 p-4 flex justify-center">  
+                <img src="website_20261113_200909_0000.png" alt="প্রাকৃতিক স্ট্রবেরি চিপস" class="w-full h-auto block">  
+            </div>  
+            <div class="p-5 border-t border-gray-100">  
+                <span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded font-semibold">👉স্টক সেষ🥲</span>  
+                <h3 class="text-xl font-bold mt-2">প্রাকৃতিক স্ট্রবেরি চিপস</h3>  
+                <p class="text-gray-600 text-sm mt-1">প্রাকৃতিক স্বাদের অসাধারণ স্বাদ ও প্রিমিয়াম কোয়ালিটি চিপস।</p>  
+                <div class="flex justify-between items-center mt-4">  
+                    <span class="text-xl font-bold text-blue-600">৭৫ গ্রাম</span>  
+                    <span class="text-xl font-bold text-blue-600">২৭৫ টাকা</span>  
+                    <button onclick="openOrderModal('প্রাকৃতিক স্ট্রবেরি চিপস', '275, '75 গ্রাম')" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition">অর্ডার করুন</button>  
+                </div>  
+            </div>  
+        </div>  
+    <!-- অন্যান্য সাইজের চিপস বয়াম (হরিজন্টাল স্ক্রোল) -->  
+            <div class="p-4 bg-gray-50 border-t border-gray-200">  
+                <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">অন্যান্য সাইজসমূহ (ডানে-বামে স্ক্রোল করুন 👉):</p>  
+                  
+                <div class="flex space-x-3 overflow-x-auto pb-2 no-scrollbar">  
+                    <!-- 100 গ্রাম -->  
+                    <div class="min-w-[150px] bg-white p-3 rounded-lg border border-gray-200 shadow-sm flex-shrink-0 text-center">  
+                        <img src="Untitled design_20261116_033141_0000.png" alt="100 গ্রাম" class="w-full h-24 object-contain mb-2 rounded">  
+                        <h4 class="text-xs font-bold text-gray-800">100 গ্রাম​ ⚖️</h4>  
+                        <p class="text-xs text-blue-600 font-bold my-1">360 টাকা 💵</p>  
+                        <button onclick="openOrderModal('প্রাকৃতিক স্ট্ররেরি চিপস', '360', '100 গ্রাম')" class="w-full bg-blue-600 text-white text-xs py-1.5 rounded font-medium hover:bg-blue-700 transition">অর্ডার করুন</button>  
+                    </div>  
 
-    <!-- About -->
-    <section id="about" class="bg-[#f1f3eb] py-14 px-4 scroll-mt-24">
-      <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-8 items-center">
-        <div><p class="text-[#9b7a3d] font-semibold text-sm">আমাদের পরিচয়</p><h2 class="text-3xl font-bold text-[#173f2b] mt-1">গ্রাম বাংলার বাজার</h2><p class="text-gray-600 leading-relaxed mt-4">আমাদের লক্ষ্য হলো যত্নসহকারে বাছাই করা পণ্য আপনাদের কাছে পৌঁছে দেওয়া। পণ্যের মান, বিশুদ্ধতা এবং গ্রাহকের সন্তুষ্টিকে আমরা গুরুত্ব দিই।</p><p class="text-[#2f7048] font-semibold mt-4">“দেশের মাটি থেকে, আপনার ঘরে”</p></div>
-        <div class="bg-white rounded-2xl p-6 sm:p-8 soft-shadow"><div class="text-4xl mb-3">🌾</div><h3 class="text-xl font-bold text-[#24432e]">বিশ্বাসের সঙ্গে পথচলা</h3><p class="text-gray-500 mt-2 leading-relaxed">আপনার মতামত ও পরামর্শ আমাদের কাছে মূল্যবান। পণ্য সম্পর্কে জানতে বা অর্ডার করতে সরাসরি যোগাযোগ করুন।</p><a href="https://wa.me/8801309176474" target="_blank" rel="noopener" class="inline-flex mt-5 bg-[#218653] hover:bg-[#176b40] text-white rounded-full px-5 py-2.5 font-semibold">WhatsApp-এ কথা বলুন ↗</a></div>
-      </div>
-    </section>
-  </main>
+                    <!-- 150 গ্রাম -->  
+                    <div class="min-w-[150px] bg-white p-3 rounded-lg border border-gray-200 shadow-sm flex-shrink-0 text-center">  
+                        <img src="Untitled design_20261116_032642_0000.png" alt="150 গ্রাম" class="w-full h-24 object-contain mb-2 rounded">  
+                        <h4 class="text-xs font-bold text-gray-800">150 গ্রাম ​⚖️</h4>  
+                        <p class="text-xs text-blue-600 font-bold my-1">540 টাকা 💵</p>  
+                        <button onclick="openOrderModal('প্রাকৃতিক স্ট্ররেরি চিপস', '540', '150 গ্রাম')" class="w-full bg-blue-600 text-white text-xs py-1.5 rounded font-medium hover:bg-blue-700 transition">অর্ডার করুন</button>  
+                    </div>  
+                </div>  
+            </div>  
+ 
+        <!-- Product 5: কাঁঠালের বিচির চিপস -->  
+        <div class="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden flex flex-col justify-between">  
+            <div class="w-full bg-gray-50 p-4 flex justify-center">  
+                <img src="Untitled design_20261108_061720_0000.png" alt="কাঁঠালের বিচির চিপস" class="w-full h-auto block">  
+            </div>  
+            <div class="p-5 border-t border-gray-100">  
+                <span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded font-semibold">👉স্টক সেষ🥲</span>  
+                <h3 class="text-xl font-bold mt-2">কাঁঠালের বিচির চিপস</h3>  
+                <p class="text-gray-600 text-sm mt-1">প্রাকৃতিক স্বাদের অসাধারণ স্বাদ ও প্রিমিয়াম কোয়ালিটি চিপস।</p>  
+                <div class="flex justify-between items-center mt-4">  
+                    <span class="text-xl font-bold text-blue-600">৭৫ গ্রাম</span>  
+                    <span class="text-xl font-bold text-blue-600">৯৯ টাকা</span>  
+                    <button onclick="openOrderModal('কাঁঠালের বিচির চিপস', '99', '75 গ্রাম')" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition">অর্ডার করুন</button>  
+                </div>  
+            </div>  
+        </div>  
+        <!-- Product 6: প্রাকৃতিক টমেটো পাউডার -->  
+        <div class="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden flex flex-col justify-between">  
+            <div class="w-full bg-gray-50 p-4 flex justify-center">  
+                <img src="website_20261107_004202_0000.png" alt="প্রাকৃতিক টমেটো পাউডার" class="w-full h-auto block">  
+            </div>  
+            <div class="p-5 border-t border-gray-100">  
+                <span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded font-semibold">👉স্টক সেষ🥲</span>  
+                <h3 class="text-xl font-bold mt-2">প্রাকৃতিক টমেটো পাউডার</h3>  
+                <p class="text-gray-600 text-sm mt-1">প্রাকৃতিক স্বাদের অসাধারণ স্বাদ ও প্রিমিয়াম কোয়ালিটি টমেটো পাউডার ।</p>  
+                <div class="flex justify-between items-center mt-4">  
+                    <span class="text-xl font-bold text-blue-600">৭৫ গ্রাম​</span>  
+                    <span class="text-xl font-bold text-blue-600">৯৯ টাকা</span>  
+                    <button onclick="openOrderModal('প্রাকৃতিক টমেটো পাউডার', '99', '75 গ্রাম')" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition">অর্ডার করুন</button>  
+                </div>  
+                <!-- নতুন বিস্তারিত দেখুন বাটন -->  
+        <a href="gram_banglar_bazar_tomato_powder.html"  
+           class="block w-full text-center mt-3 bg-green-700 text-white px-4 py-3 rounded-lg font-semibold hover:bg-green-800 transition">  
+            বিস্তারিত দেখুন →  
+        </a>  
+    </div>  
+  </div>    
+          
+    <!-- অন্যান্য সাইজের প্রাকৃতিক টমেটো পাউডার বয়াম (হরিজন্টাল স্ক্রোল) -->  
+            <div class="p-4 bg-gray-50 border-t border-gray-200">  
+                <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">অন্যান্য সাইpnহ (ডানে-বামে স্ক্রোল করুন 👉):</p>  
+                  
+                <div class="flex space-x-3 overflow-x-auto pb-2 no-scrollbar">  
+                    <!-- 75 গ্রাম ​⚖️-->  
+                    <div class="min-w-[150px] bg-white p-3 rounded-lg border border-gray-200 shadow-sm flex-shrink-0 text-center">  
+                        <img src="Untitled design_20261110_060723_0000.png" alt="100 গ্রাম" class="w-full h-24 object-contain mb-2 rounded">  
+                        <h4 class="text-xs font-bold text-gray-800">75 গ্রাম​ ⚖️</h4>  
+                        <p class="text-xs text-blue-600 font-bold my-1">99 টাকা 💵</p>  
+                        <button onclick="openOrderModal('প্রাকৃতিক টমেটো পাউডার', '99', '75 গ্রাম')" class="w-full bg-blue-600 text-white text-xs py-1.5 rounded font-medium hover:bg-blue-700 transition">অর্ডার করুন</button>  
+                    </div>  
 
-  <!-- Footer -->
-  <footer id="contact" class="bg-[#102d1e] text-white pt-12 pb-6 px-4 scroll-mt-24">
-    <div class="max-w-7xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-      <div><h2 class="text-xl font-bold text-[#e0bd78]">গ্রাম বাংলার বাজার</h2><p class="text-sm text-white/65 leading-relaxed mt-3">প্রাকৃতিক খাদ্যপণ্য ও কৃষি উপকরণের বিশ্বস্ত ঠিকানা। মান ও গ্রাহক সন্তুষ্টিকে আমরা গুরুত্ব দিই।</p><p class="text-sm text-[#e0bd78] mt-4">দেশের মাটি থেকে, আপনার ঘরে</p></div>
-      <div><h3 class="font-bold text-lg mb-3">যোগাযোগ</h3><p class="text-sm text-white/70 mb-2">📞 <a href="tel:+8801309176474" class="hover:text-white">+8801309176474</a></p><p class="text-sm text-white/70 mb-2 break-all">✉️ <a href="mailto:grambanglarbazar.business@gmail.com" class="hover:text-white">grambanglarbazar.business@gmail.com</a></p><p class="text-sm text-white/70">📍 ছোটো সেনভাগ পুরাতন পাড়া, পুঠিয়া, রাজশাহী, বাংলাদেশ</p></div>
-      <div><h3 class="font-bold text-lg mb-3">আমাদের পেজ</h3><div class="flex flex-col items-start gap-2 text-sm text-white/70"><a class="hover:text-white" href="https://www.facebook.com/share/1ESbvX3UQo/" target="_blank" rel="noopener">Facebook ↗</a><a class="hover:text-white" href="https://www.instagram.com/grambanglarbazar?srtk=MXJjcXBraXllNWxheA==" target="_blank" rel="noopener">Instagram ↗</a><a class="hover:text-white" href="https://www.tiktok.com/@grambanglarbazar?_r=1&_t=ZS-9B031vC0gzv" target="_blank" rel="noopener">TikTok ↗</a></div></div>
-      <div><h3 class="font-bold text-lg mb-3">দ্রুত লিংক</h3><div class="flex flex-col items-start gap-2 text-sm text-white/70"><a class="hover:text-white" href="#products">পণ্যসমূহ</a><a class="hover:text-white" href="#about">আমাদের সম্পর্কে</a><a class="hover:text-white" href="https://grambanglarbazar.github.io" target="_blank" rel="noopener">ওয়েবসাইট</a></div></div>
-    </div>
-    <div class="max-w-7xl mx-auto border-t border-white/15 mt-9 pt-5 text-center text-xs text-white/45">© ২০২৬ গ্রাম বাংলার বাজার। সর্বস্বত্ব সংরক্ষিত। Made in Bangladesh 🇧🇩</div>
-  </footer>
+                    <!-- 150 গ্রাম ​⚖️-->  
+                    <div class="min-w-[150px] bg-white p-3 rounded-lg border border-gray-200 shadow-sm flex-shrink-0 text-center">  
+                        <img src="Untitled design_20261110_060134_0000.png" alt="150 গ্রাম" class="w-full h-24 object-contain mb-2 rounded">  
+                        <h4 class="text-xs font-bold text-gray-800">150 গ্রাম​ ⚖️</h4>  
+                        <p class="text-xs text-blue-600 font-bold my-1">190 টাকা 💵</p>  
+                        <button onclick="openOrderModal('প্রাকৃতিক টমেটো পাউডার', '190', '150 গ্রাম')" class="w-full bg-blue-600 text-white text-xs py-1.5 rounded font-medium hover:bg-blue-700 transition">অর্ডার করুন</button>  
+                    </div>  
 
-  <!-- Order modal -->
-  <div id="orderModal" class="hidden fixed inset-0 z-50 modal-backdrop items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 relative shadow-2xl max-h-[92vh] overflow-y-auto">
-      <button id="closeModal" type="button" aria-label="বন্ধ করুন" class="absolute right-4 top-3 text-3xl text-gray-400 hover:text-gray-700">&times;</button>
-      <p class="text-xs font-bold tracking-wider text-[#9b7a3d]">GRAM BANGLAR BAZAR</p>
-      <h2 id="modalTitle" class="text-2xl font-bold text-[#173f2b] mt-1">অর্ডার তথ্য দিন</h2>
-      <div id="modalProductName" class="bg-[#f2f5ee] rounded-xl p-3 text-sm text-[#365640] mt-4 mb-5"></div>
-      <form id="orderForm" class="space-y-3">
-        <div><label for="customerName" class="block text-sm font-semibold mb-1">আপনার নাম</label><input id="customerName" name="name" required autocomplete="name" class="focus-ring w-full border border-gray-300 rounded-xl px-3 py-3" placeholder="পূর্ণ নাম লিখুন"></div>
-        <div><label for="customerPhone" class="block text-sm font-semibold mb-1">মোবাইল নম্বর</label><input id="customerPhone" name="phone" type="tel" required inputmode="tel" autocomplete="tel" class="focus-ring w-full border border-gray-300 rounded-xl px-3 py-3" placeholder="০১XXXXXXXXX"></div>
-        <div><label for="customerAddress" class="block text-sm font-semibold mb-1">সম্পূর্ণ ডেলিভারি ঠিকানা</label><textarea id="customerAddress" name="address" required rows="3" autocomplete="street-address" class="focus-ring w-full border border-gray-300 rounded-xl px-3 py-3" placeholder="গ্রাম/মহল্লা, ডাকঘর, উপজেলা, জেলা"></textarea></div>
-        <div class="rounded-xl bg-[#fff8e9] p-3 text-xs text-[#806431]">অর্ডার পাঠানোর পর WhatsApp-এ মেসেজটি যাচাই করে Send চাপুন।</div>
-        <button type="submit" class="w-full bg-[#218653] hover:bg-[#176b40] text-white font-bold rounded-xl py-3.5 transition">WhatsApp-এ অর্ডার পাঠান</button>
-      </form>
-    </div>
-  </div>
+                    <!-- 250 গ্রাম ​⚖️-->  
+                    <div class="min-w-[150px] bg-white p-3 rounded-lg border border-gray-200 shadow-sm flex-shrink-0 text-center">  
+                        <img src="file_000000007ed48211ae916158f5d61a5e.png" alt="200 গ্রাম" class="w-full h-24 object-contain mb-2 rounded">  
+                        <h4 class="text-xs font-bold text-gray-800">250 গ্রাম ​⚖️</h4>  
+                        <p class="text-xs text-blue-600 font-bold my-1">310 টাকা 💵</p>  
+                        <button onclick="openOrderModal('প্রাকৃতিক টমেটো পাউডার', '310', '250 গ্রাম')" class="w-full bg-blue-600 text-white text-xs py-1.5 rounded font-medium hover:bg-blue-700 transition">অর্ডার করুন</button>  
+                    </div>  
+                </div>  
+            </div>  
+    <!-- Product 7: আস্ত ঢেঁড়সের চিপস -->  
+        <div class="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden flex flex-col justify-between">  
+            <div class="w-full bg-gray-50 p-4 flex justify-center">  
+                <img src="website_20261221_002518_0000.png" alt="আস্ত ঢেঁড়সের চিপস" class="w-full h-auto block">  
+            </div>  
+            <div class="p-5 border-t border-gray-100">  
+                <span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded font-semibold">👉স্টক সেষ🥲</span>  
+                <h3 class="text-xl font-bold mt-2">আস্ত ঢেঁড়সের চিপস</h3>  
+                <p class="text-gray-600 text-sm mt-1">প্রাকৃতিক স্বাদের অসাধারণ স্বাদ, কোনো কৃত্রিম রঙ বা কেমিক্যাল ছাড়া।</p>  
+                <div class="flex justify-between items-center mt-4">  
+                    <span class="text-xl font-bold text-blue-600">৭৫ গ্রাম</span>  
+                    <span class="text-xl font-bold text-blue-600">১০০ টাকা</span>  
+                    <button onclick="openOrderModal('আস্ত ঢেঁড়সের চিপস', '100', '75 গ্রাম')" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition">অর্ডার করুন</button>  
+                </div>  
+            </div>  
+        </div>  
+</div>  
+        <!-- Product 8: পাকা আমের চিপস -->  
+        <div class="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden flex flex-col justify-between">  
+            <div class="w-full bg-gray-50 p-4 flex justify-center">  
+                <img src="file_00000000f264820886f6693d927c2254.png" alt="পাকা আমের চিপস" class="w-full h-auto block">  
+            </div>  
+            <div class="p-5 border-t border-gray-100">  
+                <span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded font-semibold">👉স্টক সেষ🥲</span>  
+                <h3 class="text-xl font-bold mt-2">পাকা আমের চিপস</h3>  
+                <p class="text-gray-600 text-sm mt-1">প্রাকৃতিক স্বাদের অসাধারণ স্বাদ, কোনো কৃত্রিম রঙ বা কেমিক্যাল ছাড়া।</p>  
+                <div class="flex justify-between items-center mt-4">  
+                    <span class="text-xl font-bold text-blue-600">৭৫ গ্রাম</span>  
+                    <span class="text-xl font-bold text-blue-600">১০০ টাকা</span>  
+                    <button onclick="openOrderModal('পাকা আমের চিপস', '100', '75 গ্রাম')" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition">অর্ডার করুন</button>  
+                </div>  
+            </div>  
+        </div>  
+    </div>  
+    <!-- Product 9: কলা ও কাঠবাদামের ক্রিস্পস -->  
+        <div class="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden flex flex-col justify-between">  
+            <div class="w-full bg-gray-50 p-4 flex justify-center">  
+                <img src="20261130_002817_0000.png" alt="কলা ও কাঠবাদামের ক্রিস্পস" class="w-full h-auto block">  
+            </div>  
+            <div class="p-5 border-t border-gray-100">  
+                <span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded font-semibold">👉স্টক সেষ🥲</span>  
+                <h3 class="text-xl font-bold mt-2">কলা ও কাঠবাদামের ক্রিস্পস</h3>  
+                <p class="text-gray-600 text-sm mt-1">প্রাকৃতিক স্বাদের অসাধারণ স্বাদ, কোনো কৃত্রিম রঙ বা কেমিক্যাল ছাড়া।</p>  
+                <div class="flex justify-between items-center mt-4">  
+                    <span class="text-xl font-bold text-blue-600">৭৫ গ্রাম</span>  
+                    <span class="text-xl font-bold text-blue-600">১০০ টাকা</span>  
+                    <button onclick="openOrderModal('কলা ও কাঠবাদামের ক্রিস্পস', '100', '75 গ্রাম')" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition">অর্ডার করুন</button>  
+                </div>  
+            </div>  
+        </div>  
+</div>  
+    <!-- Product 10: কলা বাদাম ক্রিস্পস -->  
+        <div class="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden flex flex-col justify-between">  
+            <div class="w-full bg-gray-50 p-4 flex justify-center">  
+                <img src="Untitled design_20261105_010536_0000.png" alt="কলা বাদাম ক্রিস্পস" class="w-full h-auto block">  
+            </div>  
+            <div class="p-5 border-t border-gray-100">  
+                <span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded font-semibold">👉স্টক সেষ🥲</span>  
+                <h3 class="text-xl font-bold mt-2">কলা বাদাম ক্রিস্পস</h3>  
+                <p class="text-gray-600 text-sm mt-1">প্রকৃতির সেরা উপহার এখন আপনার জন্য...।</p>  
+                <div class="flex justify-between items-center mt-4">  
+                    <span class="text-xl font-bold text-blue-600">৫০০ গ্রাম</span>  
+                    <span class="text-xl font-bold text-blue-600">৭৯০ টাকা</span>  
+                    <button onclick="openOrderModal('কলা বাদাম ক্রিস্পস', '790', '500 গ্রাম')" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition">অর্ডার করুন</button>  
+                </div>  
+            </div>  
+        </div>  
+<!-- Product 11: মচমচে মটরশুঁটি -->  
+        <div class="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden flex flex-col justify-between">  
+            <div class="w-full bg-gray-50 p-4 flex justify-center">  
+                <img src="20261127_012908_0000.png" alt="মচমচে মটরশুঁটি" class="w-full h-auto block">  
+            </div>  
+            <div class="p-5 border-t border-gray-100">  
+                <span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded font-semibold">👉স্টক সেষ🥲</span>  
+                <h3 class="text-xl font-bold mt-2">মচমচে মটরশুঁটি</h3>  
+                <p class="text-gray-600 text-sm mt-1">প্রাকৃতিক স্বাদের অসাধারণ স্বাদ, কোনো কৃত্রিম রঙ বা কেমিক্যাল ছাড়া।</p>  
+                <div class="flex justify-between items-center mt-4">  
+                    <span class="text-xl font-bold text-blue-600">৭৫ গ্রাম</span>  
+                    <span class="text-xl font-bold text-blue-600">৭০ টাকা</span>  
+                    <button onclick="openOrderModal('মচমচে মটরশুঁটি', '70', '75 গ্রাম')" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition">অর্ডার করুন</button>  
+                </div>  
+            </div>  
+        </div>  
+</div>  
+        <!-- Product 12: কেঁচো সার  -->  
+        <div class="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden flex flex-col justify-between">  
+            <div class="w-full bg-gray-50 p-4 flex justify-center">  
+                <img src="file_000000004adc82118538031ecf3ab630.png" alt="কেঁচো সার " class="w-full h-auto block">  
+            </div>  
+            <div class="p-5 border-t border-gray-100">  
+                <span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded font-semibold">👉স্টক সেষ🥲</span>  
+                <h3 class="text-xl font-bold mt-2">কেঁচো সার </h3>  
+                <p class="text-gray-600 text-sm mt-1">মাটির উর্বরতা ও গাছের সুস্থ বৃদ্ধিতে সহায়ক।</p>  
+                <div class="flex justify-between items-center mt-4">  
+                    <span class="text-xl font-bold text-blue-600">৫০ কেজি </span>  
+                    <span class="text-xl font-bold text-blue-600">৭৫০ টাকা</span>  
+                    <button onclick="openOrderModal('কেঁচো সার', '750', '50 কেজি')" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition">অর্ডার করুন</button>  
+                </div>  
+            </div>  
+        </div>  
+    </div>  
+<!-- Product 13:  ট্রাইকো-কম্পোস্ট সার-->  
+        <div class="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden flex flex-col justify-between">  
+            <div class="w-full bg-gray-50 p-4 flex justify-center">  
+                <img src="file_00000000120882118e2a56d9ba9ba0f0.jpg" alt="ট্রাইকো-কম্পোস্ট সার" class="w-full h-auto block">  
+            </div>  
+            <div class="p-5 border-t border-gray-100">  
+                <span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded font-semibold">👉স্টক সেষ🥲</span>  
+                <h3 class="text-xl font-bold mt-2">ট্রাইকো-কম্পোস্ট সার</h3>  
+                <p class="text-gray-600 text-sm mt-1">মাটির উর্বরতা ও গাছের সুস্থ বৃদ্ধিতে সহায়ক।</p>  
+                <div class="flex justify-between items-center mt-4">  
+                    <span class="text-xl font-bold text-blue-600">৫০ কেজি</span>  
+                    <span class="text-xl font-bold text-blue-600">৭৫০ টাকা</span>  
+                    <button onclick="openOrderModal('ট্রাইকো-কম্পোস্ট সার', '750', '50 কেজি')" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition">অর্ডার করুন</button>  
+                </div>  
+            </div>  
+        </div>  
+    </div>  
+</section>  
 
-  <a href="https://wa.me/8801309176474" target="_blank" rel="noopener" aria-label="WhatsApp-এ যোগাযোগ করুন" class="fixed bottom-5 right-5 z-30 w-14 h-14 rounded-full bg-[#20a464] text-white shadow-xl grid place-items-center text-2xl hover:scale-105 transition">☏</a>
 
-  <script>
-    let selectedProduct = { name: "", price: "", weight: "" };
-    const modal = document.getElementById("orderModal");
-    const form = document.getElementById("orderForm");
+<!-- Order Modal / Popup -->  
+<div id="orderModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex justify-center items-center z-50 px-4">  
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative">  
+        <button onclick="closeOrderModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-xl font-bold">&times;</button>  
+        <h3 class="text-2xl font-bold text-blue-600 mb-2">অর্ডার কনফার্ম করুন</h3>  
+        <p id="modalProductName" class="text-gray-600 text-sm mb-4 font-semibold"></p>  
 
-    function openOrderModal(name, price, weight) {
-      selectedProduct = { name, price, weight };
-      document.getElementById("modalProductName").textContent =
-        `পণ্য: ${name} | ওজন: ${weight} | মূল্য: ${price} টাকা`;
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-      document.getElementById("customerName").focus();
-      document.body.style.overflow = "hidden";
-    }
-    function closeOrderModal() {
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-      document.body.style.overflow = "";
-    }
-    document.querySelectorAll(".order-btn").forEach(button => {
-      button.addEventListener("click", () => openOrderModal(
-        button.dataset.name, button.dataset.price, button.dataset.weight
-      ));
-    });
-    document.getElementById("closeModal").addEventListener("click", closeOrderModal);
-    modal.addEventListener("click", event => { if (event.target === modal) closeOrderModal(); });
-    document.addEventListener("keydown", event => { if (event.key === "Escape" && !modal.classList.contains("hidden")) closeOrderModal(); });
+        <form id="orderForm" onsubmit="submitOrder(event)" class="space-y-4">  
+            <div>  
+                <label class="block text-sm font-medium text-gray-700 mb-1">আপনার নাম</label>  
+                <input type="text" id="customerName" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="পূর্ণ নাম লিখুন">  
+            </div>  
+            <div>  
+                <label class="block text-sm font-medium text-gray-700 mb-1">মোবাইল নম্বর</label>  
+                <input type="tel" id="customerPhone" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="০১XXXXXXXXX">  
+            </div>  
+            <div>  
+                <label class="block text-sm font-medium text-gray-700 mb-1">ডেলিভারি ঠিকানা</label>  
+                <textarea id="customerAddress" required rows="3" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="বাসার নম্বর, রোড, থানা, জেলা"></textarea>  
+            </div>  
+            <button type="submit" class="w-full bg-blue-600 text-white font-bold py-3 rounded-lg shadow hover:bg-blue-700 transition">অর্ডার সাবমিট করুন (WhatsApp)</button>  
+        </form>  
+    </div>  
+</div>  
 
-    form.addEventListener("submit", event => {
-      event.preventDefault();
-      const name = document.getElementById("customerName").value.trim();
-      const phone = document.getElementById("customerPhone").value.trim();
-      const address = document.getElementById("customerAddress").value.trim();
-      if (!name || !phone || !address) return;
+<!-- Footer Section -->  
+<footer id="contact" class="bg-gray-900 text-white py-10 px-4 mt-16">  
+    <div class="container mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">  
+        <div>  
+            <h3 class="text-xl font-bold mb-3 text-blue-400">গ্রাম বাংলার বাজার</h3>  
+            <p class="text-gray-400 text-sm">কফি প্রেমীদের জন্য এক নতুন ও স্বাস্থ্যকর আবিষ্কার—খেজুর বীজের কফি!☕✨কাঠালের চিপস আরো অন্যান্য পূর্ণ সমূহ 🥭🥝🍌🍓🍍🍎🍈🥕
 
-      const message = [
-        "আসসালামু আলাইকুম, আমি একটি অর্ডার করতে চাই।",
-        "------------------------------",
-        `পণ্য: ${selectedProduct.name}`,
-        `ওজন: ${selectedProduct.weight}`,
-        `মূল্য: ${selectedProduct.price} টাকা`,
-        `নাম: ${name}`,
-        `মোবাইল: ${phone}`,
-        `ঠিকানা: ${address}`
-      ].join("\\n");
-      const url = `https://wa.me/8801309176474?text=${encodeURIComponent(message)}`;
-      const newWindow = window.open(url, "_blank", "noopener,noreferrer");
-      if (!newWindow) window.location.href = url;
-      closeOrderModal();
-      form.reset();
-    });
+​🌱 ১০০% ✅ প্রাকৃতিক ও স্বাস্থ্যকর
+🌿 </p>
+</div>
+<p class="text-gray-400 text-sm">আমরা দিচ্ছি শতভাগ প্রাকৃতিক খাঁটি অরিজিনাল পণ্যের নিশ্চয়তা এবং দারুণ কাস্টমার সাপোর্ট।
+​"প্রাকৃতির ছোঁয়া আর শতভাগ বিশুদ্ধতার আস্থায় আমরা প্রতিজ্ঞাবদ্ধ।"
+​"গ্রাহকের সন্তুষ্টিই আমাদের মূল লক্ষ্য; তাই মানে কোনো আপস নয়।"
+​"নিরাপদ খাদ্য ও আস্থার ঠিকানায় আপনাকে স্বাগতম 🙋‍♂️।"</p>
+</div>
+<div>
+<h3 class="text-xl font-bold mb-3 text-blue-400">যোগাযোগ</h3>
+<p class="text-gray-400 text-sm mb-1">📞 হটলাইন: +8801309176474</p>
+<p class="text-gray-400 text-sm mb-1">📧 ইমেইল: grambanglarbazar.business@gmail.com</p>
+<p class="text-gray-400 text-sm">🏢 ঠিকানা: ছোটো সেনভাগ পুড়াতন পাড়া, পুঠিয়া, রাজশাহী, বাংলাদেশ</p>
+</div>
+<div>
+<h3 class="text-xl font-bold mb-3 text-blue-400">Facebook</h3>
+<p class="text-gray-400 text-sm mb-3">আমাদের সাথে যুক্ত থাকতে ভিজিট করুন:</p>
+<a href="https://www.facebook.com/share/1ESbvX3UQo/" target="_blank" class="inline-block bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition">Facebook ভিজিট করুন</a>
+</div>
+</div>
+<h3 class="text-xl font-bold mb-3 text-blue-400">Instagram</h3>
+<p class="text-gray-400 text-sm mb-3">আমাদের সাথে যুক্ত থাকতে ভিজিট করুন:</p>
+<a href="https://www.instagram.com/grambanglarbazar?srtk=MXJjcXBraXllNWxheA==" target="_blank" class="inline-block bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition">Instagram ভিজিট করুন</a>
+</div>
+</div>
+<h3 class="text-xl font-bold mb-3 text-blue-400">TikTok</h3>
+<p class="text-gray-400 text-sm mb-3">আমাদের সাথে যুক্ত থাকতে ভিজিট করুন:</p>
+<a href="https://www.tiktok.com/@grambanglarbazar?_r=1&_t=ZS-9B031vC0gzv" target="_blank" class="inline-block bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition">TikTok ভিজিট করুন</a>
+</div>
+</div>
+<div class="border-t border-gray-800 mt-8 pt-6 text-center text-gray-500 text-sm">
+© ২০২৬ গ্রাম বাংলার বাজার। সর্বস্বত্ব সংরক্ষিত।
+</div>
+</footer>
 
-    document.getElementById("productSearch").addEventListener("input", event => {
-      const query = event.target.value.trim().toLocaleLowerCase();
-      let visible = 0;
-      document.querySelectorAll(".product-item").forEach(card => {
-        const match = (card.dataset.search + " " + card.textContent).toLocaleLowerCase().includes(query);
-        card.classList.toggle("hidden", !match);
-        if (match) visible++;
-      });
-      document.getElementById("noResults").classList.toggle("hidden", visible !== 0);
-    });
-  </script>
-</body>
-</html>
+<!-- JavaScript for WhatsApp Order Integration -->  
+<script>  
+    let selectedProduct = "";  
+    let selectedPrice = "";  
+    let selectedWeight = "";  
+
+    function openOrderModal(productName, price, weight) {  
+        selectedProduct = productName;  
+        selectedPrice = price;  
+        selectedWeight = weight;  
+
+        document.getElementById('modalProductName').innerText =  
+            `পণ্য: ${selectedProduct} | ওজন: ${selectedWeight} | মূল্য: ${selectedPrice} টাকা`;  
+
+        document.getElementById('orderModal').classList.remove('hidden');  
+    }  
+
+    function closeOrderModal() {  
+        document.getElementById('orderModal').classList.add('hidden');  
+    }  
+
+    function submitOrder(event) {  
+        event.preventDefault();  
+
+        // কাস্টমারের তথ্য সংগ্রহ  
+        let name = document.getElementById('customerName').value;  
+        let phone = document.getElementById('customerPhone').value;  
+        let address = document.getElementById('customerAddress').value;  
+
+        // WhatsApp অর্ডার মেসেজ  
+        let whatsappMessage =  
+            `নতুন অর্ডার!\n` +  
+            `-----------------------\n` +  
+            `📦 পণ্য: ${selectedProduct}\n` +  
+            `⚖️ ওজন: ${selectedWeight}\n` +  
+            `💰 মূল্য: ${selectedPrice} টাকা\n` +  
+            `👤 নাম: ${name}\n` +  
+            `📞 মোবাইল: ${phone}\n` +  
+            `📍 ঠিকানা: ${address}`;  
+
+        // WhatsApp নম্বর  
+        let whatsappNumber = "8801309176474";  
+
+        // WhatsApp লিংক তৈরি  
+        let whatsappURL =  
+            `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;  
+
+        // ফর্ম রিসেট ও মডাল বন্ধ  
+        closeOrderModal();  
+        document.getElementById('orderForm').reset();  
+
+        // WhatsApp খুলবে  
+        window.open(whatsappURL, '_blank');  
+    }  
+</script>
+
+</body>  
+                            </html>
